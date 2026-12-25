@@ -1,0 +1,46 @@
+@use "variables" as *;
+@use "functions" as *;
+@use "mixins" as *;
+
+html {
+  // pc,sp共通
+  scroll-behavior: smooth;
+  margin: 0 auto;
+  width: 100%;
+}
+
+body {
+  font-family: "Yu Gothic", YuGothic, "ヒラギノ角ゴ Pro W3",
+    "Hiragino Kaku Gothic Pro", sans-serif, Verdana, "メイリオ", "Meiryo",
+    "MS Ｐゴシック", "MS PGothic", Sans-Serif;
+  color: $color-base-black;
+  line-height: 1.8;
+}
+
+img {
+  width: 100%;
+  height: auto;
+}
+
+.section__padding {
+  padding: vh(180) vw(170) 0 vw(170);
+  @include sp() {
+    padding: vh_sp(100) vw_sp(20) 0 vw_sp(20);
+  }
+}
+.section__title {
+  font-family: "Source Serif 4", serif;
+  font-size: vw(64);
+  font-weight: 200;
+}
+.product__title {
+  font-family: "Source Serif 4", serif;
+  font-size: vw(64);
+  font-weight: 200;
+  margin-left: vw(180);
+}
+.contact__title {
+  font-family: "Source Serif 4", serif;
+  font-size: vw(64);
+  font-weight: 200;
+}
