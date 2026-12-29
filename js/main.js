@@ -4,7 +4,7 @@ let timer;
 const switchAnimation = () => {
   clearTimeout(timer);
   let activeSlide = document.querySelectorAll(
-    ".mv02 .swiper-slide[class*=-active]"
+    ".mv02 .swiper-slide[class*=-active]",
   );
   for (let i = 0; i < activeSlide.length; i++) {
     activeSlide[i].classList.remove("anm-finished");
@@ -20,7 +20,7 @@ const switchAnimation = () => {
 
 const finishAnimation = () => {
   let activeSlide = document.querySelectorAll(
-    ".mv02 .swiper-slide.anm-started"
+    ".mv02 .swiper-slide.anm-started",
   );
   for (let i = 0; i < activeSlide.length; i++) {
     activeSlide[i].classList.remove("anm-started");
@@ -57,7 +57,7 @@ const mySwiper = new Swiper(".mv02 .swiper", {
 });
 
 const slideLength = document.querySelectorAll(
-  ".gallery03 .swiper-a .swiper-slide"
+  ".gallery03 .swiper-a .swiper-slide",
 ).length;
 
 const params = {
@@ -150,5 +150,15 @@ document.addEventListener("DOMContentLoaded", function () {
     if (!isValid) {
       e.preventDefault(); // 送信キャンセル
     }
+  });
+});
+
+$(function () {
+  $(".hamburger").click(function () {
+    // メニューの開閉状態を切り替える
+    $(".menu").toggleClass("open");
+
+    // ハンバーガーボタンのアクティブクラスを切り替えて三本線をバツにする
+    $(this).toggleClass("active");
   });
 });
