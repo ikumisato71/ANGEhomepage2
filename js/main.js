@@ -105,6 +105,7 @@ window.addEventListener("load", function () {
 });
 document.addEventListener("DOMContentLoaded", function () {
   const form = document.querySelector("#contact form");
+  if (!form) return;
   const inputs = form.querySelectorAll("input[type=text], textarea");
   const checkbox = document.querySelector("#agree");
   const submitBtn = form.querySelector(".contact-btn_send");
@@ -153,12 +154,35 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 });
 
-$(function () {
-  $(".hamburger").click(function () {
-    // メニューの開閉状態を切り替える
-    $(".menu").toggleClass("open");
+//ハンバーガーメニューの制御
+document.addEventListener("DOMContentLoaded", () => {
+  const hamburger = document.querySelector(".hamburger");
+  const menu = document.querySelector(".menu");
 
-    // ハンバーガーボタンのアクティブクラスを切り替えて三本線をバツにする
-    $(this).toggleClass("active");
+  if (!hamburger || !menu) return;
+
+  const setMenu = (isOpen) => {
+    hamburger.classList.toggle("active", isOpen);
+    menu.classList.toggle("open", isOpen);
+    menu.inert = !isOpen;
+    hamburger.setAttribute("aria-expanded", String(isOpen));
+  };
+
+  hamburger.addEventListener("click", () => {
+    setMenu(!menu.classList.contains("open"));
   });
+
+  menu.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      setMenu(false);
+    });
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") setMenu(false);
+  });
+
+  window
+    .matchMedia("(max-width: 768px)")
+    .addEventListener("change", () => setMenu(false));
 });

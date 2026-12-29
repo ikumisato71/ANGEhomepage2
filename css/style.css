@@ -817,36 +817,42 @@ main {
     display: none !important;
   }
 }
-/* メニューのスタイル */
+/* スマホメニュー */
 .menu {
   position: fixed;
   top: 0;
-  right: -100%; /* 初期状態では画面の外に隠れている */
-  width: 300px;
-  height: 100%;
+  right: 0;
+  width: min(300px, 100vw);
+  height: 100vh;
+  height: 100dvh;
   background-color: #fafad2;
   color: #333;
-  transition: right 0.3s ease; /* スライドインのアニメーション */
   padding: 20px;
   box-sizing: border-box;
-  z-index: 10;
+  transform: translateX(100%);
+  visibility: hidden;
+  transition: transform 0.3s ease, visibility 0.3s;
+  overflow-y: auto;
+  z-index: 1001;
 }
 
-/* メニューが開いているとき */
 .menu.open {
-  right: 0;
+  transform: translateX(0);
+  visibility: visible;
 }
 
-/* ボタンのスタイル */
+/* ハンバーガーボタン */
 .hamburger {
   position: fixed;
   top: 20px;
   right: 20px;
   width: 30px;
+  padding: 0;
+  border: none;
+  background: transparent;
   cursor: pointer;
-  z-index: 20;
+  z-index: 1002;
 }
-
 .hamburger span {
   display: block;
   height: 3px;
@@ -855,23 +861,19 @@ main {
   margin: 5px 0;
   transition: 0.4s;
 }
-
-/* バツ印に変化するスタイル */
 .hamburger.active span:nth-child(1) {
-  transform: rotate(45deg) translate(5px, 5px);
+  transform: translateY(8px) rotate(45deg);
 }
-
 .hamburger.active span:nth-child(2) {
   opacity: 0;
 }
-
 .hamburger.active span:nth-child(3) {
-  transform: rotate(-45deg) translate(6px, -6px);
+  transform: translateY(-8px) rotate(-45deg);
 }
 
-/* メニューリストのスタイル */
+/* メニューリスト */
 .menu ul {
-  list-style-type: none;
+  list-style: none;
   padding: 0;
   margin-top: 80px;
 }
