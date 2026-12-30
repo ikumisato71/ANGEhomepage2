@@ -55,3 +55,10 @@ img {
     max-width: 130px;
   }
 }
+.section__title,
+.product__title,
+.contact__title {
+  @include sp() {
+    font-size: vw_sp(32);
+  }
+}

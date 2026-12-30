@@ -1051,3 +1051,51 @@ data-reveal を付けた要素だけが対象
     transition: none;
   }
 }
+// ABOUT スマートフォン調整
+@include sp() {
+  .about__container {
+    padding: 0 vw_sp(20);
+  }
+
+  .about__box-top {
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .about__inner-left {
+    width: 100%;
+    height: auto;
+    padding: 40px 24px;
+    background-size: cover;
+  }
+
+  .about__small-title {
+    font-size: vw_sp(18);
+  }
+
+  .about-text {
+    width: 100%;
+    height: auto;
+    font-size: vw_sp(14);
+    line-height: 1.9;
+    margin-top: 20px;
+  }
+
+  .about__inner--right {
+    width: 100%;
+  }
+
+  .about__box-end {
+    margin-top: 24px;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .about__box-end img {
+    width: 36%;
+  }
+
+  .about__box-end > .linking-img {
+    width: 17%;
+  }
+}
