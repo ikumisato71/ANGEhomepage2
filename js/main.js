@@ -1,3 +1,44 @@
+// スクロールアニメーション（トップページ）
+// Swiperとは独立して動くように、先に登録する
+document.addEventListener("DOMContentLoaded", () => {
+  const targets = document.querySelectorAll("[data-reveal]");
+  if (!targets.length || !("IntersectionObserver" in window)) return;
+
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  if (reducedMotion.matches) return;
+
+  const show = (element) => {
+    element.classList.add("is-visible");
+    observer.unobserve(element); // 一度だけ表示
+  };
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) show(entry.target);
+      });
+    },
+    {
+      rootMargin: "0px 0px -8% 0px", // 画面下端より少し内側で開始
+      threshold: 0,
+    },
+  );
+
+  targets.forEach((element) => {
+    element.classList.add("reveal-ready");
+    observer.observe(element);
+    element.addEventListener("focusin", () => show(element));
+  });
+
+  // 閲覧中に「動きを減らす」に切り替えた場合も全て表示
+  reducedMotion.addEventListener?.("change", (event) => {
+    if (event.matches) {
+      targets.forEach(show);
+      observer.disconnect();
+    }
+  });
+});
+
 const myDelay = 7000;
 let timer;
 
