@@ -1278,6 +1278,63 @@ footer {
   margin-top: 8.6419753086vh;
 }
 
+/* ----------------------
+スクロール時のフェードイン
+data-reveal を付けた要素だけが対象
+---------------------- */
+[data-reveal] {
+  --reveal-distance: 24px; /* 下からの移動距離 */
+  --reveal-duration: 1.15s; /* 表示にかかる時間 */
+  --reveal-delay: 0s;
+}
+
+[data-reveal=fade] {
+  --reveal-distance: 0px; /* 移動せずフェードのみ */
+}
+
+[data-reveal-delay="1"] {
+  --reveal-delay: 0.12s;
+}
+
+[data-reveal-delay="2"] {
+  --reveal-delay: 0.24s;
+}
+
+/* JSが動いた場合だけ非表示にする */
+[data-reveal].reveal-ready {
+  opacity: 0;
+  translate: 0 var(--reveal-distance);
+  transition: opacity var(--reveal-duration) ease-out var(--reveal-delay), translate var(--reveal-duration) cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay);
+}
+
+[data-reveal].reveal-ready.is-visible {
+  opacity: 1;
+  translate: none;
+}
+
+/* キーボード操作でリンクに移動したときはすぐ表示 */
+[data-reveal].reveal-ready:focus-within {
+  opacity: 1;
+  translate: none;
+  transition: none;
+}
+
+@media (max-width: 768px) {
+  [data-reveal]:not([data-reveal=fade]) {
+    --reveal-distance: 14px;
+  }
+  [data-reveal] {
+    --reveal-duration: 0.9s;
+  }
+}
+/* 動きを減らす設定を尊重 */
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal].reveal-ready {
+    opacity: 1;
+    translate: none;
+    transition: none;
+  }
+}
 .page_header {
   position: fixed; /* 固定配置 */
   top: 0; /* ページ上部に固定 */
