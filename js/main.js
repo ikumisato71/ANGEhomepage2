@@ -9,17 +9,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const show = (element) => {
     element.classList.add("is-visible");
-    observer.unobserve(element); // 一度だけ表示
   };
 
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting) show(entry.target);
+        if (entry.isIntersecting) {
+          show(entry.target);
+        } else {
+          entry.target.classList.remove("is-visible");
+        }
       });
     },
     {
-      rootMargin: "0px 0px -8% 0px", // 画面下端より少し内側で開始
+      rootMargin: "0px",
       threshold: 0,
     },
   );
