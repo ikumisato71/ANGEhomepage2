@@ -6,12 +6,6 @@
 // ------
 // header
 // ------
-.logo {
-  width: 100%;
-  .sp {
-    width: 70%;
-  }
-}
 
 /* ヘッダーを固定し、メインビジュアルの上に表示 */
 .index_header {
@@ -903,8 +897,11 @@ contact
   border-radius: 0;
   background: #fff;
   font-size: vw(18);
-  .sp {
-    font-size: vw(24);
+
+  @include sp() {
+    width: 85%;
+    height: 65px;
+    font-size: vw_sp(14);
   }
 }
 
@@ -952,11 +949,16 @@ footer {
   padding-top: vh(80);
 }
 .footer__logo-img {
-  width: 50%;
-  .sp {
-    width: 30%;
+  width: 10%;
+  max-width: 160px;
+  height: auto;
+
+  @include sp() {
+    width: 25%;
+    max-width: 120px;
   }
 }
+
 .copyright {
   margin-top: vh(70);
 }

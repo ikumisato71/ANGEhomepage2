@@ -10,9 +10,10 @@ html {
 }
 
 body {
-  font-family: "Yu Gothic", YuGothic, "ヒラギノ角ゴ Pro W3",
-    "Hiragino Kaku Gothic Pro", sans-serif, Verdana, "メイリオ", "Meiryo",
-    "MS Ｐゴシック", "MS PGothic", Sans-Serif;
+  font-family:
+    "Yu Gothic", YuGothic, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro",
+    sans-serif, Verdana, "メイリオ", "Meiryo", "MS Ｐゴシック", "MS PGothic",
+    Sans-Serif;
   color: $color-base-black;
   line-height: 1.8;
 }
@@ -43,4 +44,14 @@ img {
   font-family: "Source Serif 4", serif;
   font-size: vw(64);
   font-weight: 200;
+}
+#logo {
+  width: 13%;
+  max-width: 200px;
+  flex-shrink: 0;
+
+  @include sp() {
+    width: 30%;
+    max-width: 130px;
+  }
 }

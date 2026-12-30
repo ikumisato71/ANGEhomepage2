@@ -1,5 +1,6 @@
 @charset "UTF-8";
 @import url("https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&display=swap");
+/* ヘッダーを固定し、メインビジュアルの上に表示 */
 @import url("https://fonts.googleapis.com/css2?family=Spartan:wght@400;700&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Spartan:wght@400;700&display=swap");
 /*! destyle.css v4.0.0 | MIT License | https://github.com/nicolas-cusan/destyle.css */
@@ -442,14 +443,18 @@ img {
   font-weight: 200;
 }
 
-.logo {
-  width: 100%;
+#logo {
+  width: 13%;
+  max-width: 200px;
+  flex-shrink: 0;
 }
-.logo .sp {
-  width: 70%;
+@media screen and (max-width: 768px) {
+  #logo {
+    width: 30%;
+    max-width: 130px;
+  }
 }
 
-/* ヘッダーを固定し、メインビジュアルの上に表示 */
 .index_header {
   position: fixed; /* 固定配置 */
   top: 0; /* ページ上部に固定 */
@@ -1228,8 +1233,12 @@ contact
   background: #fff;
   font-size: 1.25vw;
 }
-.contact-btn .sp {
-  font-size: 1.6666666667vw;
+@media screen and (max-width: 768px) {
+  .contact-btn {
+    width: 85%;
+    height: 65px;
+    font-size: 3.8888888889vw;
+  }
 }
 
 .contact-btn:hover {
@@ -1281,10 +1290,15 @@ footer {
 }
 
 .footer__logo-img {
-  width: 50%;
+  width: 10%;
+  max-width: 160px;
+  height: auto;
 }
-.footer__logo-img .sp {
-  width: 30%;
+@media screen and (max-width: 768px) {
+  .footer__logo-img {
+    width: 25%;
+    max-width: 120px;
+  }
 }
 
 .copyright {
