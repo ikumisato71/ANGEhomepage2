@@ -1,3 +1,31 @@
+// スクロールアニメーション（ギャラリー）
+document.addEventListener("DOMContentLoaded", () => {
+  if (!window.gsap || !window.ScrollTrigger) return;
+
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  document.querySelectorAll(".gallery__item").forEach((item) => {
+    const image = item.querySelector("img");
+
+    gsap
+      .timeline({
+        scrollTrigger: {
+          trigger: item,
+          start: "top bottom",
+          end: "bottom top",
+          scrub: 0.6,
+        },
+      })
+      .fromTo(image, { scale: 0.65 }, { scale: 1, duration: 1, ease: "none" })
+      .to(image, {
+        scale: 0.65,
+        duration: 1,
+        ease: "none",
+      });
+  });
+});
 // スクロールアニメーション（トップページ）
 // Swiperとは独立して動くように、先に登録する
 document.addEventListener("DOMContentLoaded", () => {

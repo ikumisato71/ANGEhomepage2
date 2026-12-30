@@ -907,6 +907,9 @@ main {
   color: #333;
   text-decoration: none;
   display: block;
+  font-size: 6.1111111111vw;
+  font-weight: 400;
+  letter-spacing: 0.05em;
 }
 
 .about__box-top {
@@ -1451,16 +1454,21 @@ data-reveal を付けた要素だけが対象
   z-index: 1000; /* メインビジュアルより前面に */
 }
 
-.gallery {
+.gallery__item {
+  width: 100%;
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8.6419753086vh;
-  padding-bottom: 12.3456790123vh;
+  justify-content: center;
 }
-
-.gallery img {
-  width: 70%;
+.gallery__item img {
+  display: block;
+  width: 85%;
+  max-width: 960px;
+  height: auto;
+}
+@media screen and (max-width: 768px) {
+  .gallery__item img {
+    width: 100%;
+  }
 }
 
 /*--------------------------------
