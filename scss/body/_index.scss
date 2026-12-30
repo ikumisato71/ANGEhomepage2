@@ -1102,3 +1102,13 @@ data-reveal を付けた要素だけが対象
     width: 17%;
   }
 }
+@include sp() {
+  .mv02 .slide {
+    height: 100vh;
+    height: 100svh;
+  }
+
+  .mv02 {
+    margin-bottom: 40px;
+  }
+}

@@ -1438,6 +1438,15 @@ data-reveal を付けた要素だけが対象
     width: 17%;
   }
 }
+@media screen and (max-width: 768px) {
+  .mv02 .slide {
+    height: 100vh;
+    height: 100svh;
+  }
+  .mv02 {
+    margin-bottom: 40px;
+  }
+}
 .page_header {
   position: fixed; /* 固定配置 */
   top: 0; /* ページ上部に固定 */
