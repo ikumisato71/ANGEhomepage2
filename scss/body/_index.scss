@@ -3,6 +3,15 @@
 @use "../common/functions" as *;
 @use "../common/mixins" as *;
 @use "../common/global" as *;
+// ------
+// header
+// ------
+.logo {
+  width: 100%;
+  .sp {
+    width: 70%;
+  }
+}
 
 /* ヘッダーを固定し、メインビジュアルの上に表示 */
 .index_header {
@@ -894,6 +903,9 @@ contact
   border-radius: 0;
   background: #fff;
   font-size: vw(18);
+  .sp {
+    font-size: vw(24);
+  }
 }
 
 .contact-btn:hover {
@@ -940,12 +952,14 @@ footer {
   padding-top: vh(80);
 }
 .footer__logo-img {
-  width: 10%;
+  width: 50%;
+  .sp {
+    width: 30%;
+  }
 }
 .copyright {
   margin-top: vh(70);
 }
-
 
 /* ----------------------
 スクロール時のフェードイン
@@ -973,8 +987,10 @@ data-reveal を付けた要素だけが対象
 [data-reveal].reveal-ready {
   opacity: 0;
   translate: 0 var(--reveal-distance);
-  transition: opacity var(--reveal-duration) ease-out var(--reveal-delay),
-    translate var(--reveal-duration) cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay);
+  transition:
+    opacity var(--reveal-duration) ease-out var(--reveal-delay),
+    translate var(--reveal-duration) cubic-bezier(0.22, 1, 0.36, 1)
+      var(--reveal-delay);
 }
 
 [data-reveal].reveal-ready.is-visible {
