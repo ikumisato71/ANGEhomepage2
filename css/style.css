@@ -1652,25 +1652,341 @@ data-reveal を付けた要素だけが対象
   display: none;
 }
 
-.about_business-box {
-  display: flex;
-  justify-content: flex-start;
-  gap: 3.4722222222vw;
+/* COMPANY：このページ内だけのスタイル */
+.company-page {
+  background: #fff;
+  color: #222;
+  font-size: clamp(15px, 1.15vw, 17px);
 }
 
-.about_business-inner {
-  width: 30%;
+.company-shell {
+  width: 86%;
+  max-width: 1200px;
+  margin-inline: auto;
 }
 
-.page__about-strengths {
+/* 大きな文字と素材写真 */
+.company-hero {
+  padding-top: calc(14.8148148148vh + 76px);
+  padding-bottom: clamp(80px, 12vw, 170px);
+}
+
+.company-hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 80px);
+}
+
+.company-hero__title {
+  font-family: "Source Serif 4", serif;
+  font-size: clamp(72px, 8.8vw, 148px);
+  font-weight: 200;
+  letter-spacing: -0.045em;
+  line-height: 1.05;
+}
+
+.company-hero__tagline {
+  margin-top: 26px;
+  font-size: clamp(19px, 2vw, 30px);
+  letter-spacing: 0.08em;
+}
+
+.company-hero__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 28px;
+  margin-top: 52px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #777;
+  color: inherit;
+  font-size: 14px;
+}
+
+.company-hero__images {
+  position: relative;
+  min-width: 0;
+  padding: 0 0 60px 0;
+}
+
+.company-hero__photo {
+  margin-left: 13%;
+}
+
+.company-hero__photo img {
+  display: block;
   width: 100%;
+  height: auto;
 }
 
-.about_strengths-box {
-  display: flex;
+.company-hero__detail {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 46%;
+  border: 6px solid #fff;
+}
+
+.company-hero__detail img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* 共通見出し */
+.company-section-title {
+  font-family: "Source Serif 4", serif;
+  font-size: clamp(36px, 5vw, 76px);
+  font-weight: 200;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+.company-section-label {
+  margin-top: 12px;
+  font-size: 15px;
+  letter-spacing: 0.06em;
+}
+
+.company-section-heading {
+  margin-bottom: clamp(36px, 5vw, 80px);
+}
+
+.company-mission {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  align-items: start;
+  gap: clamp(24px, 7vw, 100px);
+  border-top: 1px solid #d8d6d0;
+  padding-top: clamp(56px, 8vw, 116px);
+  padding-bottom: clamp(80px, 12vw, 170px);
+}
+
+.company-mission__text {
+  line-height: 2.2;
+  letter-spacing: 0.045em;
+  max-width: 650px;
+  overflow-wrap: anywhere;
+}
+
+/* 主な事業：写真と文章を交互に配置 */
+.company-business {
+  padding-bottom: clamp(80px, 12vw, 160px);
+}
+
+.company-business__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 7vw, 100px);
+  margin-bottom: clamp(48px, 8vw, 116px);
+}
+
+.company-business__row:last-child {
+  margin-bottom: 0;
+}
+
+.company-business__row--reverse .company-business__photo {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.company-business__row--reverse .company-business__text {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.company-business__photo {
+  max-width: 550px;
+  width: 100%;
+  margin-inline: auto;
+}
+
+.company-business__photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.company-business__text h3,
+.company-strengths__item h3 {
+  font-size: clamp(20px, 2vw, 29px);
+  font-weight: 500;
+  line-height: 1.65;
+}
+
+.company-business__text p,
+.company-strengths__item p {
+  margin-top: 20px;
+  line-height: 2.05;
+  overflow-wrap: anywhere;
+}
+
+/* 強み：ニュートラルな背景でまとめる */
+.company-strengths {
+  background: #f6f5f2;
+  padding-block: clamp(64px, 10vw, 140px);
+}
+
+.company-strengths__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(22px, 3vw, 44px);
+  align-items: start;
+}
+
+.company-strengths__item img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16/10;
+  -o-object-fit: cover;
+     object-fit: cover;
+}
+
+.company-strengths__item h3 {
+  font-size: clamp(18px, 1.55vw, 24px);
+  margin-top: 25px;
+}
+
+/* 会社概要・地図 */
+.company-overview {
+  padding-block: clamp(70px, 10vw, 144px);
+}
+
+.company-overview__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(28px, 5vw, 70px);
+  align-items: stretch;
+}
+
+.company-overview__table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.company-overview__table th,
+.company-overview__table td {
+  padding: 16px 8px;
+  border-bottom: 1px solid #d8d6d0;
+  text-align: left;
+  vertical-align: top;
+  line-height: 1.9;
+}
+
+.company-overview__table th {
+  width: 26%;
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+.company-overview__table td {
+  overflow-wrap: anywhere;
+}
+
+.company-overview__map {
+  min-width: 0;
+}
+
+.company-overview__map iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 340px;
+  border: 0;
+}
+
+.company-contact {
+  border-top: 1px solid #d8d6d0;
+  padding-block: clamp(52px, 8vw, 110px);
+  text-align: center;
+}
+
+.company-contact p {
+  margin-top: 18px;
+}
+
+.company-contact__link {
+  display: inline-flex;
+  align-items: center;
   justify-content: space-between;
+  gap: 20px;
+  max-width: 420px;
+  width: 90%;
+  min-height: 58px;
+  padding: 12px 24px;
+  border: 1px solid #222;
+  margin-top: 32px;
+  background: #222;
+  color: #fff;
+  transition: color 0.2s, background 0.2s;
 }
 
-.about_strengths-inner {
-  width: 30%;
+.company-contact__link:hover,
+.company-contact__link:focus-visible {
+  color: #222;
+  background: #fff;
+}
+
+/* スマートフォン：縦並びに変更 */
+@media screen and (max-width: 768px) {
+  .company-shell {
+    width: 89%;
+  }
+  .company-hero {
+    padding-top: calc(14.8148148148vh + 32px);
+    padding-bottom: 80px;
+  }
+  .company-hero__grid,
+  .company-mission,
+  .company-business__row,
+  .company-strengths__grid,
+  .company-overview__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+  .company-hero__title {
+    font-size: clamp(54px, 14vw, 86px);
+  }
+  .company-hero__tagline {
+    margin-top: 16px;
+  }
+  .company-hero__link {
+    margin-top: 24px;
+  }
+  .company-hero__images {
+    padding-bottom: 42px;
+  }
+  .company-hero__photo {
+    margin-left: 12%;
+  }
+  .company-section-heading {
+    margin-bottom: 32px;
+  }
+  .company-business__row--reverse .company-business__photo,
+  .company-business__row--reverse .company-business__text {
+    grid-column: auto;
+    grid-row: auto;
+  }
+  .company-mission__text,
+  .company-business__text p,
+  .company-strengths__item p {
+    line-height: 1.95;
+  }
+  .company-strengths__grid {
+    gap: 50px;
+  }
+  .company-overview__table th,
+  .company-overview__table td {
+    padding: 12px 5px;
+    font-size: 14px;
+  }
+  .company-overview__map iframe {
+    min-height: 280px;
+    height: 300px;
+  }
+}
+/* アンカーリンクが固定ヘッダーに隠れないようにする */
+.company-page [id] {
+  scroll-margin-top: calc(14.8148148148vh + 20px);
 }/*# sourceMappingURL=style.css.map */
