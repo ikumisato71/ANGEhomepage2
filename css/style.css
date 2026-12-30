@@ -1471,100 +1471,176 @@ data-reveal を付けた要素だけが対象
   }
 }
 
-/*--------------------------------
- お問い合わせ　下層
----------------------------------*/
-/* 外枠 */
-#contact > form > div {
-  display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
-  padding-bottom: 30px;
-}
-
-/* 左列の見出し */
-.contact-heading {
-  width: 240px;
-  align-self: center;
-}
-
-/* 見出しのラベル */
-.contact-label {
-  font-weight: bold;
-}
-
-/* テキストボックス */
-.contact-textbox {
-  border-top: 0px;
-  border-left: 0px;
-  border-right: 0px;
-  border-bottom-width: 1px;
-  border-bottom-color: #707070;
-  border-bottom-style: solid;
-  background-color: #fff;
-  width: 400px;
-  height: 70px;
-}
-
-/* お問い合わせ内容のテキストエリア */
-.contact-textarea {
-  border-top: 0px;
-  border-left: 0px;
-  border-right: 0px;
-  border-bottom-width: 1px;
-  border-bottom-color: #707070;
-  border-bottom-style: solid;
-  background-color: #fff;
-  width: 400px;
-  height: 300px;
-  margin-bottom: 30px;
-}
-
-input:focus,
-textarea:focus {
-  background-color: #fafafa;
-  outline: none;
-}
-
-/* 個人情報の取り扱い */
-details {
-  width: 700px;
-}
-
-details > div {
-  background-color: #fafafa;
-  padding: 20px;
-}
-
-details > div > span {
-  font-weight: bold;
-}
-
-.contact-btn_send {
-  width: 100px;
-  height: 50px;
-  margin: 50px auto;
-  text-align: center;
-  border: 2px solid #000;
-  border-radius: 5px;
+/* CONTACT — お問い合わせページ限定 */
+.contact-page {
+  padding: calc(14.8148148148vh + 56px) 24px 110px;
   background: #fff;
-  font-size: 18px;
+}
+@media screen and (max-width: 768px) {
+  .contact-page {
+    padding: calc(14.8148148148vh + 32px) 5.5555555556vw 70px;
+  }
 }
 
-.contact-btn_send:hover {
+.contact-page__title {
+  font-family: "Source Serif 4", serif;
+  font-size: clamp(28px, 3vw, 42px);
+  font-weight: 300;
+  letter-spacing: 0.06em;
+  text-align: center;
+  margin-bottom: 52px;
+}
+@media screen and (max-width: 768px) {
+  .contact-page__title {
+    margin-bottom: 32px;
+  }
+}
+
+.contact-form {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  font-size: 15px;
+  color: #222;
+}
+.contact-form__note {
+  font-size: 13px;
+  text-align: right;
+  margin-bottom: 18px;
+}
+.contact-form__row {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 26px;
+}
+.contact-form__row label {
+  line-height: 1.6;
+}
+.contact-form__row input,
+.contact-form__row textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid #777;
+  border-radius: 0;
+  background: #fff;
+  font: inherit;
+  font-size: 16px;
+  box-sizing: border-box;
+}
+.contact-form__row input:focus-visible,
+.contact-form__row textarea:focus-visible {
+  outline: 2px solid #555;
+  outline-offset: 2px;
+}
+.contact-form__row input {
+  min-height: 58px;
+}
+.contact-form__row textarea {
+  min-height: 190px;
+  resize: vertical;
+}
+@media screen and (max-width: 768px) {
+  .contact-form__row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    margin-bottom: 22px;
+  }
+}
+.contact-form__row--message {
+  align-items: start;
+}
+.contact-form__row--message label {
+  padding-top: 14px;
+}
+@media screen and (max-width: 768px) {
+  .contact-form__row--message label {
+    padding-top: 0;
+  }
+}
+.contact-form__privacy {
+  margin: 32px 0 42px;
+  font-size: 13px;
+}
+.contact-form__privacy details {
+  width: 100%;
+  border-bottom: 1px solid #ddd;
+  padding: 10px 0;
+}
+.contact-form__privacy summary {
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.contact-form__privacy details > div {
+  padding: 18px;
+  background: #f8f8f8;
+  overflow-wrap: anywhere;
+}
+.contact-form__privacy details > div > span {
+  font-weight: 600;
+}
+.contact-form__agree {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 20px;
+  cursor: pointer;
+}
+.contact-form__agree input[type=checkbox] {
+  -webkit-appearance: auto;
+     -moz-appearance: auto;
+          appearance: auto;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  margin-top: 3px;
+  accent-color: #222;
+}
+.contact-form .contact-btn_send {
+  display: block;
+  width: 72%;
+  max-width: 420px;
+  min-height: 58px;
+  margin: 0 auto;
+  border: 1px solid #222;
+  border-radius: 0;
+  background: #222;
   color: #fff;
-  background: #000;
+  text-align: center;
+  font-size: 16px;
+  letter-spacing: 0.12em;
+  transition: color 0.2s, background 0.2s;
+  cursor: pointer;
 }
-
-.contact-btn_send.disabled {
-  pointer-events: none;
+.contact-form .contact-btn_send:hover, .contact-form .contact-btn_send:focus-visible {
+  color: #222;
+  background: #fff;
 }
-
-.error-message {
-  color: red;
-  font-size: 14px;
-  display: none; /* 最初は非表示 */
-  margin-top: 5px;
+.contact-form .contact-btn_send:focus-visible {
+  outline: 2px solid #555;
+  outline-offset: 3px;
+}
+.contact-form .contact-btn_send:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+@media screen and (max-width: 768px) {
+  .contact-form .contact-btn_send {
+    width: 100%;
+  }
+}
+.contact-form__status {
+  margin-top: 16px;
+  font-size: 13px;
+  text-align: center;
+}
+.contact-form__status:empty {
+  display: none;
 }
 
 .about_business-box {

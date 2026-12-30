@@ -5,7 +5,7 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title></title>
+    <title>お問い合わせ｜株式会社ANGE</title>
 
     <meta name="description" content="" />
     <!-- ページの説明文 -->
@@ -72,78 +72,53 @@
           </li>
         </ul>
       </nav>
+      <!-- スマホメニュー -->
+      <button
+        class="hamburger"
+        type="button"
+        data-only-show="sp"
+        aria-label="メニュー"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="menu" id="mobile-menu" data-only-show="sp" inert>
+        <ul>
+          <li><a href="index.html#about">About</a></li>
+          <li><a href="index.html#product">product</a></li>
+          <li><a href="index.html#exhibition">exhibition</a></li>
+          <li><a href="company .html">company</a></li>
+          <li><a href="contactus.html">contact</a></li>
+        </ul>
+      </nav>
     </header>
-      <main>
-              <form>
-            <h2 class="index-h2">お問い合わせ</h2></br>
-              <div class="contact-heading">
-                <label class="contact-label"
-                >お名前</label
-                >
-              </div>
-
-                <input
-                  type="text"
-                  name="name"
-                  placeholder=""
-                  class="contact-textbox"
-                />
-
-              <div class="contact-heading">
-                <label class="contact-label"
-                  >フリガナ</label
-                >
-              </div>
-
-                <input
-                  type="text"
-                  name="hurigana"
-                  placeholder=""
-                  class="contact-textbox"
-                />
-
-              <div class="contact-heading">
-                <label class="contact-label"
-                  >メールアドレス</label
-                >
-              </div>
-
-                <input
-                  type="text"
-                  name="email"
-                  placeholder=""
-                  class="contact-textbox"
-                />
-
-              <div class="contact-heading">
-                <label class="contact-label">電話番号</label>
-              </div>
-
-                <input
-                  type="text"
-                  name="tel"
-                  placeholder=""
-                  class="contact-textbox"
-                />
-
-              <div class="contact-heading">
-                <label class="contact-label"
-                  >お問い合わせ内容</label
-                >
-              </div>
-
-                <textarea
-                  class="contact-textarea"
-                  placeholder=""
-                  name="message"
-                ></textarea>
-
-              <div class="contact-heading">
-                <label class="contact-label">privacy</label>
-              </div>
-
-              <div>
-                <details>
+    <main>
+      <section class="contact-page" aria-labelledby="contact-title">
+        <h1 id="contact-title" class="contact-page__title">CONTACT</h1>
+        <form class="contact-form" method="post">
+          <p class="contact-form__note">* 必須項目</p>
+          <div class="contact-form__row">
+            <label for="contact-name">お名前 <span aria-hidden="true">*</span></label>
+            <input id="contact-name" type="text" name="name" autocomplete="name" required>
+          </div>
+          <div class="contact-form__row">
+            <label for="contact-email">メールアドレス <span aria-hidden="true">*</span></label>
+            <input id="contact-email" type="email" name="email" autocomplete="email" required>
+          </div>
+          <div class="contact-form__row">
+            <label for="contact-tel">電話番号</label>
+            <input id="contact-tel" type="tel" name="tel" autocomplete="tel">
+          </div>
+          <div class="contact-form__row contact-form__row--message">
+            <label for="contact-message">お問い合わせ内容 <span aria-hidden="true">*</span></label>
+            <textarea id="contact-message" name="message" rows="7" required></textarea>
+          </div>
+          <div class="contact-form__privacy">
+            <details>
                   <summary>
                     プライバシーポリシー
                   </summary>
@@ -219,14 +194,28 @@
                   </div>
 
                 </details>
-                <input type="checkbox" name="agree" />
-                <span
-                  >個人情報の取り扱いについてご同意いただける場合は、送信してください。</span
-                >
-              </div>
-      <!-- 送信 ボタン-->
-            <input class="contact-btn_send" type="submit"></input>
-          </form>
+            <label class="contact-form__agree" for="contact-agree">
+              <input id="contact-agree" type="checkbox" name="agree" required>
+              <span>個人情報の取り扱いに同意します。</span>
+            </label>
+          </div>
+          <button class="contact-btn_send" type="submit" disabled>送信</button>
+          <p class="contact-form__status" role="status"></p>
+        </form>
+      </section>
+      <!-- 静的HTMLのプレビュー用。WordPressで実際の送信機能に置き換える -->
+      <script>
+        (() => {
+          const form = document.querySelector(".contact-form");
+          const button = form.querySelector(".contact-btn_send");
+          const status = form.querySelector(".contact-form__status");
+          form.addEventListener("submit", (event) => {
+            event.preventDefault();
+            status.textContent = "現在は確認用フォームです。メールは送信されていません。";
+          });
+          button.disabled = false;
+        })();
+      </script>
           <footer>
             <div id="footer__logo">
               <img
