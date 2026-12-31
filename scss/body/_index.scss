@@ -916,22 +916,33 @@ main {
 }
 
 .exhibition__arrow {
+  position: relative;
+  isolation: isolate;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  background: #000;
+  flex-shrink: 0;
+
+  width: 43px;
+  height: 43px;
   color: #fff;
-  font-size: 23px;
-  transition: transform 0.3s ease;
+  font-size: 24px;
+
+  // 黒い丸
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: #000;
+    border-radius: 50%;
+    z-index: -1;
+    transition: transform 0.4s ease;
+  }
 }
 
-// ホバーで丸いボタンが拡大
-.exhibition__view-all:hover .exhibition__arrow,
-.exhibition__view-all:focus-visible .exhibition__arrow {
-  transform: scale(1.7);
+// ホバー時は黒い丸だけ拡大
+.exhibition__view-all:hover .exhibition__arrow::before {
+  transform: scale(1.4);
 }
 
 // タブレット
