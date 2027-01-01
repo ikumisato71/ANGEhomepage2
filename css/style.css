@@ -1633,6 +1633,23 @@ data-reveal を付けた要素だけが対象
   }
 }
 
+.exhibition__title {
+  font-family: "Source Serif 4", serif;
+  font-size: 5.5555555556vw;
+  font-weight: 200;
+  text-align: center;
+  font-size: 32px;
+  margin-top: 50px;
+  margin-bottom: 40px;
+}
+@media screen and (max-width: 768px) {
+  .exhibition__title {
+    font-size: 30px;
+    margin-top: 50px;
+    margin-bottom: 20px;
+  }
+}
+
 /* CONTACT — お問い合わせページ限定 */
 .contact-page {
   padding: calc(14.8148148148vh + 56px) 24px 110px;
@@ -2240,5 +2257,138 @@ data-reveal を付けた要素だけが対象
   }
   .company-page .company__photo {
     margin-top: 40px;
+  }
+}
+
+/* _exhibition-list：このページ内だけのスタイル */
+.exhibition-list {
+  padding: 110px 0 60px;
+  background-color: #fff;
+  font-family: "Cormorant Garamond", "Times New Roman", serif;
+}
+.exhibition-list__title {
+  margin: 0 0 100px;
+  text-align: center;
+  font-size: clamp(32px, 4.2vw, 60px);
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  margin-top: 50px;
+}
+.exhibition-list__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  -moz-column-gap: clamp(50px, 13vw, 185px);
+       column-gap: clamp(50px, 13vw, 185px);
+  row-gap: 85px;
+  width: 85%;
+  max-width: 785px;
+  margin: 0 auto;
+}
+.exhibition-list__item {
+  min-width: 0;
+}
+.exhibition-list__date {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+}
+.exhibition-list__image {
+  width: 100%;
+  aspect-ratio: 1/1;
+  overflow: hidden;
+  background-color: #dedede;
+}
+.exhibition-list__image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+  -o-object-position: center;
+     object-position: center;
+  transition: transform 0.6s ease, opacity 0.6s ease;
+}
+.exhibition-list__image.is-coming-soon {
+  background-color: #d9d9d9;
+}
+.exhibition-list__link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+@media (hover: hover) {
+  .exhibition-list__link:hover img {
+    transform: scale(1.05);
+    opacity: 0.85;
+  }
+}
+.exhibition-list__pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 45px;
+  margin-top: 115px;
+  font-size: 22px;
+  font-weight: 400;
+}
+.exhibition-list__pagination a {
+  color: inherit;
+  text-decoration: none;
+  transition: opacity 0.3s ease;
+}
+.exhibition-list__pagination a:hover {
+  opacity: 0.5;
+}
+.exhibition-list__pagination .is-current {
+  border-bottom: 1px solid #333;
+}
+.exhibition-list__pagination .is-disabled {
+  opacity: 0.35;
+}
+@media screen and (max-width: 1024px) {
+  .exhibition-list {
+    padding: 90px 0 50px;
+  }
+  .exhibition-list__title {
+    margin-bottom: 70px;
+    margin-top: 70px;
+  }
+  .exhibition-list__grid {
+    -moz-column-gap: 80px;
+         column-gap: 80px;
+    row-gap: 65px;
+    max-width: 680px;
+  }
+  .exhibition-list__date {
+    font-size: 21px;
+  }
+}
+@media screen and (max-width: 767px) {
+  .exhibition-list {
+    padding: 65px 0 45px;
+  }
+  .exhibition-list__title {
+    margin-bottom: 50px;
+    font-size: 36px;
+    margin-top: 70px;
+  }
+  .exhibition-list__grid {
+    grid-template-columns: 1fr;
+    width: 78%;
+    max-width: 380px;
+    row-gap: 40px;
+  }
+  .exhibition-list__date {
+    margin-bottom: 8px;
+    font-size: 20px;
+  }
+  .exhibition-list__pagination {
+    gap: 28px;
+    margin-top: 60px;
+    font-size: 18px;
   }
 }/*# sourceMappingURL=style.css.map */
