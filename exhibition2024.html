@@ -84,6 +84,28 @@
           </li>
         </ul>
       </nav>
+      <!-- スマホメニュー -->
+      <button
+        class="hamburger"
+        type="button"
+        data-only-show="sp"
+        aria-label="メニュー"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav class="menu" id="mobile-menu" data-only-show="sp" inert>
+        <ul>
+          <li><a href="index.html#about">About</a></li>
+          <li><a href="index.html#product">Product</a></li>
+          <li><a href="exhibition-list.html">Exhibition</a></li>
+          <li><a href="company .html">Company</a></li>
+          <li><a href="contactus.html">Contact</a></li>
+        </ul>
+      </nav>
     </header>
     <main>
       <section>
@@ -112,7 +134,7 @@
           </figure>
         </div>
         <!-- 展示会一覧ボタン -->
-        <a href="exhibition-list.html" class="exhibition__view-all" data-reveal>
+        <a href="exhibition-list.html" class="exhibition__List" data-reveal>
           Exhibition List
           <span class="exhibition__arrow" aria-hidden="true">›</span>
         </a>

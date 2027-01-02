@@ -19,6 +19,7 @@
   padding: 0 vw(20);
   z-index: 1000; /* メインビジュアルより前面に */
 }
+
 .gallery__item {
   width: 100%;
   display: flex;
@@ -53,9 +54,80 @@
     margin-bottom: 20px;
   }
 }
-gallery section__padding {
+.gallery section__padding {
   margin-bottom: 100px;
   .sp {
     margin-bottom: 50px;
+  }
+}
+
+// VIEW ALL ボタン
+.exhibition__List {
+  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  gap: 12px;
+  font-size: 15px;
+  white-space: nowrap;
+  color: #000;
+  text-decoration: none;
+  margin-bottom: 100px;
+}
+
+.exhibition__arrow {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  width: 43px;
+  height: 43px;
+  color: #fff;
+  font-size: 24px;
+
+  // 黒い丸
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: #000;
+    border-radius: 50%;
+    z-index: -1;
+    transition: transform 0.4s ease;
+  }
+}
+// ホバー時は黒い丸だけ拡大
+.exhibition__List:hover .exhibition__arrow::before {
+  transform: scale(1.4);
+}
+
+// タブレット
+@media (max-width: 1024px) {
+  .exhibition__List {
+    grid-column: 1 / -1;
+    justify-self: end;
+    margin-top: 20px;
+  }
+}
+
+// スマートフォン
+@include sp() {
+  .exhibition__List {
+    justify-self: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .exhibition__arrow {
+    transition: none;
+  }
+
+  .exhibition__List:hover .exhibition__arrow,
+  .exhibition__List:focus-visible .exhibition__arrow {
+    transform: none;
   }
 }
