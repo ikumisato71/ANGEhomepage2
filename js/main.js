@@ -317,15 +317,23 @@ document.addEventListener("DOMContentLoaded", () => {
   const mm = gsap.matchMedia();
 
   mm.add(
-    "(min-width: 768px) and (prefers-reduced-motion: no-preference)",
-    () => {
+    {
+      desktop: "(min-width: 768px)",
+      mobile: "(max-width: 767px)",
+      reduceMotion: "(prefers-reduced-motion: reduce)",
+    },
+    (context) => {
+      const { mobile, reduceMotion } = context.conditions;
+
+      if (reduceMotion) return;
+
       visual.classList.add("is-animated");
 
-      // メイン写真の最初の位置とサイズ
+      // PC・SPそれぞれの初期位置
       gsap.set(main, {
         top: "8%",
-        left: "29.5%",
-        width: "35%",
+        left: mobile ? "24%" : "29.5%",
+        width: mobile ? "52%" : "35%",
         height: "83%",
       });
 
@@ -339,15 +347,16 @@ document.addEventListener("DOMContentLoaded", () => {
             return `top ${height}px`;
           },
 
-          end: () => "+=" + window.innerHeight * 0.65,
-          scrub: 0.8,
+          end: () => "+=" + window.innerHeight * (mobile ? 0.4 : 0.65),
+
+          scrub: mobile ? 0.6 : 0.8,
           pin: true,
           anticipatePin: 1,
           invalidateOnRefresh: true,
         },
       });
 
-      // 中央写真を画面いっぱいに広げる
+      // メイン画像を全面に拡大
       timeline.to(
         main,
         {
@@ -360,7 +369,7 @@ document.addEventListener("DOMContentLoaded", () => {
         0,
       );
 
-      // 左側の写真を外側へ移動
+      // 左の写真
       timeline.to(
         left,
         {
@@ -371,7 +380,7 @@ document.addEventListener("DOMContentLoaded", () => {
         0,
       );
 
-      // 右側の写真を外側へ移動
+      // 右の写真
       timeline.to(
         [right, far],
         {
