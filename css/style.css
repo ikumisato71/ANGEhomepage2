@@ -2245,7 +2245,7 @@ data-reveal を付けた要素だけが対象
 }
 
 .company-page {
-  padding: 100px 0 120px;
+  padding-top: 100px;
 }
 .company-page .company-page .company__access {
   display: block;
