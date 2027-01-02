@@ -75,9 +75,7 @@ let timer;
 
 const switchAnimation = () => {
   clearTimeout(timer);
-  let activeSlide = document.querySelectorAll(
-    ".mv02 .swiper-slide[class*=-active]",
-  );
+  let activeSlide = document.querySelectorAll(".mv02 .swiper-slide-active");
   for (let i = 0; i < activeSlide.length; i++) {
     activeSlide[i].classList.remove("anm-finished");
     activeSlide[i].classList.add("anm-started");
@@ -100,34 +98,76 @@ const finishAnimation = () => {
   }
 };
 
-const mySwiper = new Swiper(".mv02 .swiper", {
-  effect: "fade",
-  fadeEffect: {
-    crossFade: true,
-  },
-  loop: true,
-  loopAdditionalSlides: 1,
-  speed: 2000,
-  autoplay: {
-    delay: myDelay,
-    disableOnInteraction: false,
-    waitForTransition: false,
-  },
-  followFinger: false,
-  pagination: {
-    el: ".mv02 .swiper-pagination",
-    clickable: true,
-  },
-  on: {
-    slideChange: () => {
-      finishAnimation();
-    },
-    slideChangeTransitionStart: () => {
-      switchAnimation();
-    },
-  },
-});
+// MV：最初の画像とフォントの読み込み後に開始
+const initMV = async () => {
+  const mv = document.querySelector(".mv02 .swiper");
+  if (!mv || typeof Swiper === "undefined") return;
 
+  const firstImage = mv.querySelector(".swiper-slide .slide-media img");
+
+  let waitTimer;
+
+  await Promise.race([
+    Promise.allSettled([firstImage?.decode?.(), document.fonts?.ready]),
+    new Promise((resolve) => {
+      waitTimer = setTimeout(resolve, 2500);
+    }),
+  ]);
+
+  clearTimeout(waitTimer);
+
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      new Swiper(mv, {
+        effect: "fade",
+
+        fadeEffect: {
+          crossFade: true,
+        },
+
+        loop: true,
+        loopAdditionalSlides: 1,
+        speed: 2000,
+        runCallbacksOnInit: false,
+
+        autoplay: {
+          delay: myDelay,
+          disableOnInteraction: false,
+          waitForTransition: false,
+        },
+
+        followFinger: false,
+
+        pagination: {
+          el: ".mv02 .swiper-pagination",
+          clickable: true,
+        },
+
+        on: {
+          init: () => {
+            switchAnimation();
+          },
+
+          slideChange: () => {
+            finishAnimation();
+          },
+
+          slideChangeTransitionStart: () => {
+            switchAnimation();
+          },
+        },
+      });
+    });
+  });
+};
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initMV, {
+    once: true,
+  });
+} else {
+  initMV();
+}
 const slideLength = document.querySelectorAll(
   ".gallery03 .swiper-a .swiper-slide",
 ).length;
