@@ -298,3 +298,93 @@ document.addEventListener("DOMContentLoaded", () => {
     .matchMedia("(max-width: 768px)")
     .addEventListener("change", () => setMenu(false));
 });
+// Company：スクロールに連動する画像拡大
+document.addEventListener("DOMContentLoaded", () => {
+  const visual = document.querySelector(".company-visual");
+
+  if (!visual || !window.gsap || !window.ScrollTrigger) return;
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const stage = visual.querySelector(".company-visual__stage");
+  const main = visual.querySelector(".company-visual__main");
+  const left = visual.querySelector(".company-visual__side--left");
+  const right = visual.querySelector(".company-visual__side--right");
+  const far = visual.querySelector(".company-visual__side--far");
+
+  if (!stage || !main || !left || !right || !far) return;
+
+  const mm = gsap.matchMedia();
+
+  mm.add(
+    "(min-width: 768px) and (prefers-reduced-motion: no-preference)",
+    () => {
+      visual.classList.add("is-animated");
+
+      // メイン写真の最初の位置とサイズ
+      gsap.set(main, {
+        top: "8%",
+        left: "29.5%",
+        width: "35%",
+        height: "83%",
+      });
+
+      const timeline = gsap.timeline({
+        scrollTrigger: {
+          trigger: stage,
+
+          start: () => {
+            const header = document.querySelector(".page_header");
+            const height = header ? header.offsetHeight : 0;
+            return `top ${height}px`;
+          },
+
+          end: () => "+=" + window.innerHeight * 0.65,
+          scrub: 0.8,
+          pin: true,
+          anticipatePin: 1,
+          invalidateOnRefresh: true,
+        },
+      });
+
+      // 中央写真を画面いっぱいに広げる
+      timeline.to(
+        main,
+        {
+          top: "0%",
+          left: "0%",
+          width: "100%",
+          height: "100%",
+          ease: "none",
+        },
+        0,
+      );
+
+      // 左側の写真を外側へ移動
+      timeline.to(
+        left,
+        {
+          xPercent: -100,
+          opacity: 0,
+          ease: "none",
+        },
+        0,
+      );
+
+      // 右側の写真を外側へ移動
+      timeline.to(
+        [right, far],
+        {
+          xPercent: 120,
+          opacity: 0,
+          ease: "none",
+        },
+        0,
+      );
+
+      return () => {
+        visual.classList.remove("is-animated");
+      };
+    },
+  );
+});

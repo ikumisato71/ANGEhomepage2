@@ -109,45 +109,36 @@
       </nav>
     </header>
     <main class="company-page">
-      <section
-        class="company-hero"
-        id="page__about"
-        aria-labelledby="company-title"
-      >
-        <div class="company-shell company-hero__grid">
-          <div class="company-hero__copy" data-reveal>
-            <h1 id="company-title" class="company-hero__title">Company</h1>
-            <p class="company-hero__tagline">ベストワンを紡ぐ</p>
-            <a class="company-hero__link" href="#company-mission"
-              >私たちについて <span aria-hidden="true">↓</span></a
-            >
+      <section class="company-visual" id="page__about">
+        <h1 class="company-visual__title">Company</h1>
+
+        <div class="company-visual__stage">
+          <!-- 左側：ニット素材 -->
+          <div class="company-visual__side company-visual__side--left">
+            <img src="image/company-knit.jpg" alt="" />
           </div>
-          <div class="company-hero__images">
-            <figure class="company-hero__photo" data-reveal>
-              <img
-                src="image/about_knit.png"
-                alt="柔らかなニットの編み地"
-                width="1460"
-                height="1216"
-                fetchpriority="high"
-              />
-            </figure>
-            <figure
-              class="company-hero__detail"
-              data-reveal
-              data-reveal-delay="1"
-            >
-              <img
-                src="image/machine_yarn.png"
-                alt="糸を巻く機械"
-                width="1254"
-                height="940"
-              />
-            </figure>
+
+          <!-- 中央：メイン画像 -->
+          <div class="company-visual__main">
+            <img
+              src="image/company-main.jpg"
+              alt="ANGEの展示会風景"
+              loading="eager"
+              fetchpriority="high"
+            />
+          </div>
+
+          <!-- 右側：編み地 -->
+          <div class="company-visual__side company-visual__side--right">
+            <img src="image/company-textile.jpg" alt="" />
+          </div>
+
+          <!-- 一番右：植物 -->
+          <div class="company-visual__side company-visual__side--far">
+            <img src="image/company-flower.jpg" alt="" />
           </div>
         </div>
       </section>
-
       <section
         id="company-mission"
         class="company-mission company-shell"
