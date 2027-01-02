@@ -463,6 +463,21 @@ img {
   }
 }
 
+.footer__privacy {
+  margin: 20px 0;
+  text-align: center;
+}
+.footer__privacy a {
+  font-size: 12px;
+  color: inherit;
+  text-decoration: none;
+  letter-spacing: 0.04em;
+  transition: opacity 0.3s ease;
+}
+.footer__privacy a:hover {
+  opacity: 0.6;
+}
+
 .index_header {
   position: fixed; /* 固定配置 */
   top: 0; /* ページ上部に固定 */
@@ -2455,5 +2470,100 @@ data-reveal を付けた要素だけが対象
     gap: 28px;
     margin-top: 60px;
     font-size: 18px;
+  }
+}
+
+/* プライバシーポリシー */
+.privacy-page {
+  padding: 110px 0 120px;
+  color: #333;
+  background-color: #fff;
+}
+.privacy-page__issued {
+  margin-top: 50px;
+  text-align: right;
+  font-size: 12px;
+  letter-spacing: 0.05em;
+}
+.privacy-page__heading {
+  margin: 50px auto 70px;
+  text-align: center;
+}
+.privacy-page__title {
+  margin: 0 0 12px;
+  font-family: "Source Serif 4", serif;
+  font-size: 32px;
+  font-weight: 200;
+  line-height: 1.4;
+}
+.privacy-page__subtitle {
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+}
+.privacy-page__container {
+  width: 85%;
+  max-width: 800px;
+  margin: 0 auto;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 2.1;
+  letter-spacing: 0.04em;
+}
+.privacy-page__container h2 {
+  margin: 45px 0 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #aaa;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.7;
+}
+.privacy-page__container p {
+  margin-bottom: 20px;
+}
+.privacy-page__container ul {
+  list-style: disc outside;
+  padding-left: 1.5em;
+  margin: 15px 0 25px;
+}
+.privacy-page__container ul li {
+  margin-bottom: 8px;
+}
+.privacy-page__container a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  overflow-wrap: anywhere;
+  transition: opacity 0.3s ease;
+}
+.privacy-page__container a:hover {
+  opacity: 0.6;
+}
+@media screen and (max-width: 767px) {
+  .privacy-page {
+    padding: 65px 0 70px;
+  }
+  .privacy-page__heading {
+    margin: 70px auto 40px;
+  }
+  .privacy-page__title {
+    font-size: 32px;
+  }
+  .privacy-page__subtitle {
+    font-size: 12px;
+  }
+  .privacy-page__container {
+    width: 86%;
+    font-size: 13px;
+    line-height: 2;
+    letter-spacing: 0.02em;
+  }
+  .privacy-page__container h2 {
+    margin: 35px 0 15px;
+    font-size: 15px;
+    padding-bottom: 10px;
+  }
+  .privacy-page__container p {
+    margin-bottom: 15px;
   }
 }/*# sourceMappingURL=style.css.map */
