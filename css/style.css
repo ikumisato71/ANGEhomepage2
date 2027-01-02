@@ -1650,6 +1650,13 @@ data-reveal を付けた要素だけが対象
   }
 }
 
+gallery section__padding {
+  margin-bottom: 100px;
+}
+gallery section__padding .sp {
+  margin-bottom: 50px;
+}
+
 /* CONTACT — お問い合わせページ限定 */
 .contact-page {
   padding: calc(14.8148148148vh + 56px) 24px 110px;
